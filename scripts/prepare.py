@@ -27,3 +27,8 @@ edit('Feed/WatchScreen','        .immersive()', '''        .task {
             withAnimation { showsTools = false }
         }
         .immersive()''')
+core=Path('Packages/AweCore/Sources/AweCore')
+p=core/'Bridge/FollowLiveLogic.swift'
+p.write_text(p.read_text().replace('struct DYFollowMetadataCache {','struct DYFollowMetadataCache {\n    init(ttl: TimeInterval) { self.ttl = ttl }'))
+p=core/'Danmaku/DanmakuView.swift'
+p.write_text(p.read_text().replace('1 - 28 / max(bounds.width, 29)','1.0 - 28.0 / Double(max(bounds.width, 29))'))
